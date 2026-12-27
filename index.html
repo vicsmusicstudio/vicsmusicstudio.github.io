@@ -48,7 +48,7 @@ const english=[1,14,15],chinese=[16,18,21,27,32,33,35],language=i=>english.inclu
 const art=i=>({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'moon.webp',35:'t29.jpg'})[i]||'t'+i+'.jpg';
 const dates={31:'2026-12-22',14:'2026-12-24',15:'2026-12-24',16:'2026-12-24',17:'2026-12-24',23:'2026-12-29',18:'2027-01-01',28:'2027-01-05',22:'2027-01-12',29:'2027-01-19',27:'2027-01-26',30:'2027-02-02',21:'2027-02-09',33:'2027-02-16',34:'2027-02-23',32:'2027-03-02',35:'2027-03-09'};
 const shorts={1:[0],5:[2],4:[3],14:[6,13],31:[8,9,24,25,26],32:[11],18:[12],33:[19,20]};
-const voice={14:7,31:10};
+const voice={1:1,14:7,31:10};
 const links={31:['2Az8pskUChsYb7YmdNjEGd','6850757974','69qw-i7M-0Y'],14:['6ePA1PU2sgsOZfib5ng8XL','6852145071','gomPcEp45Ew'],15:['4TfaByI3wxggXmdz1H9vEy','6851956811','K12LixWDsKs'],16:['1TgcGVvNh3gkLH3iMxOaUz','6851957508','t41StWIdDXY'],17:['5vhuu4qZfu0TmqPWXYNYlJ','6851957745','gonIdmfJs0A']};
 ;Object.assign(window,{videos,names,groups,english,chinese,language,art,dates,shorts,voice,links})}</script><script>const copy={
 ko:['일상의 작은 순간과 오래 마음에 남은 이야기를 노래하는 Vic입니다.','전곡 이어듣기','전체 곡','쇼츠','발매곡','곡 검색','신곡','뮤직비디오','직접 부른 버전','발매 예정','닫기','공유','검색 결과가 없어요.','사이트에서 재생','졸업 선물은 원래 없는 줄 알았대요. 한참 지나 언니가 받은 목걸이와 반지 얘기를 듣기 전까지는요. 둘째로 자란 지인이 들려준 이야기예요.','처음엔 여기도 저기도 집 같지 않았어요. 그런데 어느 날 고향에 갔다가, 문득 여기로 돌아오고 싶어졌어요.','발매 신청 완료','듣기','첫 싱글','링크 복사 완료','음원 발매일','유튜브에서 보기'],
@@ -89,7 +89,7 @@ let song=Number(Object.keys(shorts).find(k=>shorts[k].includes(i)));
 if(has(title+names[song]))html+='<a target="_blank" rel="noopener" class="item" href="'+short(i)+'">'+picture(art(i))+'<b>'+title+'</b><span>'+names[song]+' · '+len+' ↗</span></a>'})
 }else{
 let released=Object.keys(links).map(Number).sort((a,b)=>dates[b].localeCompare(dates[a]));
-let rest=groups.flat().filter(i=>videos[i]&&!links[i]);
+let rest=groups.flat().filter(i=>videos[i]&&!links[i]&&voice[i]!==i);
 for(const [idx,ids] of [released,rest].entries()){
  if(idx&&mode===2)break;
  let rows='';
@@ -112,8 +112,8 @@ const g=group(i).filter(x=>videos[x]||links[x]),v=videos[i],s=links[i];
 let html=picture(art(i))+'<h2>'+names[i]+'</h2><div class="meta">Vic · '+language(i)+(links[i]&&dates[i]?' · '+date(i):'')+'</div>';
 if(g.length>1)html+='<div class="versions">'+g.map(x=>'<button aria-pressed="'+(x===i)+'" data-v="'+x+'">'+language(x)+'</button>').join('')+'</div>';
 if(g.includes(5)||i===4)html+='<p>'+t[i===4?15:14]+'</p>';
-if(v)html+=player(i)+anchor(yt(i),t[21],v[1]);
-if(voice[i])html+='<h3>'+t[8]+'</h3>'+player(voice[i])+anchor(yt(voice[i]),t[8],videos[voice[i]][1]);
+if(i===1)html+='<p>'+({ko:'제 목소리로 만든 수노 커버예요.',en:'Made with my own voice in Suno.',zh:'用我自己的声音在 Suno 制作的翻唱。'})[lang]+'</p>';if(v)html+=player(i)+anchor(yt(i),t[21],v[1]);
+if(voice[i] && voice[i]!==i)html+='<h3>'+t[8]+'</h3>'+player(voice[i])+anchor(yt(voice[i]),t[8],videos[voice[i]][1]);
 if(s)html+='<h3>'+t[17]+'</h3>'+services(i);
 if(shorts[i])html+='<h3>'+t[3]+'</h3>'+shorts[i].map(x=>anchor(short(x),videos[x][2],videos[x][1])).join('');
 if(i===31||i===1)html+='<details><summary>'+t[13]+' · '+t[i===1?3:7]+'</summary><video controls playsinline preload="none" poster="'+(i===1?'fine-story.jpg':'poster.jpg')+'" src="'+(i===1?'fine-story':'vic')+'.mp4"></video></details>';
