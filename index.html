@@ -57,7 +57,7 @@ videos[36]=['V2djaMUu8Hs','3:29','Somehow, This Became Home'];
 videos[37]=['NNpJIdVjNsA','28s','I was already home. So why did I say “time to go home”?'];
 names[36]=videos[36][2];groups.find(g=>g.includes(4)).push(36);english.push(36);shorts[36]=[37];voice[36]=36;
 
-;Object.assign(window,{videos,names,groups,english,chinese,language,art,dates,shorts,voice,links})}</script><script src="app.js?v=12"></script><script>if(typeof render!=="function"){const copy={
+;Object.assign(window,{videos,names,groups,english,chinese,language,art,dates,shorts,voice,links})}</script><script src="app.js?v=14"></script><script>if(typeof render!=="function"){const copy={
 ko:['일상의 작은 순간과 오래 마음에 남은 이야기를 노래하는 Vic입니다.','전곡 이어듣기','전체 곡','쇼츠','발매곡','곡 검색','신곡','뮤직비디오','직접 부른 버전','발매 예정','닫기','공유','검색 결과가 없어요.','사이트에서 재생','졸업 선물은 원래 없는 줄 알았대요. 한참 지나 언니가 받은 목걸이와 반지 얘기를 듣기 전까지는요. 둘째로 자란 지인이 들려준 이야기예요.','처음엔 여기도 저기도 집 같지 않았어요. 그런데 어느 날 고향에 갔다가, 문득 여기로 돌아오고 싶어졌어요.','발매 신청 완료','듣기','첫 싱글','링크 복사 완료','음원 발매일','유튜브에서 보기'],
 en:['I’m Vic. I write songs about everyday moments and the stories that stay with me.','Play all songs','Songs','Shorts','Released','Search','New','Music video','My voice version','Upcoming','Close','Share','No songs found.','Play here','A friend who grew up as the middle child thought her family didn’t do graduation gifts. Years later, her big sister mentioned a necklace. And a ring.','At first, neither place felt like home. Then I went back to my hometown and caught myself wishing I could come back here.','Submitted for release','Listen','Debut single','Link copied','Release date','Watch on YouTube'],
 zh:['我是 Vic。我把日常生活中的小事和久久难忘的故事写成歌。','连续播放','全部歌曲','短视频','已发行','搜索','新歌','音乐视频','我的演唱版','即将发行','关闭','分享','未找到歌曲。','在这里播放','我的朋友在家排行老二。她一直以为家里没有送毕业礼物的习惯，直到多年以后，姐姐提起了那条项链和那枚戒指。','起初，哪里都不像家。直到有一天回到故乡，我才发现自己想回到这里。','已提交发行','收听','首支单曲','链接已复制','发行日期','在 YouTube 观看']};
@@ -100,7 +100,7 @@ if(has(title+names[song]))html+='<a target="_blank" rel="noopener" class="item" 
 const live=i=>i===23||links[i]?.some(Boolean)||amazon[i];
 const mains=groups.flat().filter(i=>videos[i]);
 const released=mains.filter(live).sort((a,b)=>(dates[b]||'').localeCompare(dates[a]||''));
-const ownTracks=Object.keys(voice).map(Number).filter(i=>mode===3||!live(voice[i])).reverse();
+const ownTracks=Object.keys(voice).map(Number).reverse();
 const rest=mains.filter(i=>!live(i)&&voice[i]!==i);
 for(const [idx,ids] of [[0,released],[3,ownTracks],[1,rest]]){
  if((mode===2&&idx!==0)||(mode===3&&idx!==3))continue;
