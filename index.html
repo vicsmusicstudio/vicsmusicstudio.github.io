@@ -47,7 +47,7 @@ const names={
 1:'I Was Fine Till You Told Me',5:'괜히 알았네',4:'어쩌다 여기가 집이 됐네',31:'그냥 살고 있는데',14:'Just Getting By',27:'我只是活着而已',15:'Dear Santa, We Grew Up',16:'大人的圣诞歌',17:'슬픈 어른의 캐롤',18:'趁我们还没恨彼此',23:'우리, 미워하기 전에',21:'我们真的尽力了吗',22:'우리는 정말 최선을 다했을까',28:'어른이 되는 건',29:'당신의 나이를 지나고 나면',30:'돌아갈 곳이 남아 있다면',32:'爸爸，您也该歇一歇了',33:'谢谢您，妈妈',34:'참 좋은 사람들을 만났어요',35:'等我过了你当年的年纪'};
 const groups=[[5,1],[4],[31,14,27],[17,15,16],[23,18],[28],[22,21],[29,35],[30],[33],[32],[34]];
 const english=[1,14,15],chinese=[16,18,21,27,32,33,35],language=i=>english.includes(i)?'EN':chinese.includes(i)?'中文':'KR';
-const art=i=>({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'t34.jpg',35:'https://i.ytimg.com/vi/00HySMiHG8o/hqdefault.jpg'})[i]||'t'+i+'.jpg';
+const art=i=>videos[i]?.[0]==='7bXKnwwqBwc'?'https://i.ytimg.com/vi/7bXKnwwqBwc/hqdefault.jpg':({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'t34.jpg',35:'https://i.ytimg.com/vi/00HySMiHG8o/hqdefault.jpg'})[i]||'t'+i+'.jpg';
 const dates={36:'2026-12-28',1:'2026-12-27',5:'2026-12-27',31:'2026-12-22',14:'2026-12-24',15:'2026-12-24',16:'2026-12-24',17:'2026-12-24',23:'2026-12-29',18:'2027-01-01',28:'2027-01-05',22:'2027-01-12',29:'2027-01-19',27:'2027-01-26',30:'2027-02-02',21:'2027-02-09',33:'2027-02-16',34:'2027-02-23',32:'2027-03-02',35:'2027-03-09'};
 const shorts={1:[0],5:[2],4:[3],14:[6,13],31:[8,9,24,25,26],32:[11],18:[12],33:[19,20]};
 const voice={1:1,14:7,31:10};
@@ -58,7 +58,14 @@ videos[36]=['V2djaMUu8Hs','3:29','Somehow, This Became Home'];
 videos[37]=['NNpJIdVjNsA','28s','I was already home. So why did I say “time to go home”?'];
 names[36]=videos[36][2];groups.find(g=>g.includes(4)).push(36);english.push(36);shorts[36]=[37];voice[36]=36;
 
-;Object.assign(window,{videos,names,groups,english,chinese,language,art,dates,shorts,voice,links})}</script><script src="app.js?v=16"></script><script>if(typeof render!=="function"){const copy={
+;Object.assign(window,{videos,names,groups,english,chinese,language,art,dates,shorts,voice,links})}</script><script>
+if (!videos.some(v=>v && v[0]==='7bXKnwwqBwc')) {
+  const vicGrowIndex = videos.push(['7bXKnwwqBwc','3:47','Vic – 所谓长大 | 어른이 되는 건 (中文版) · Story Video']) - 1;
+  names[vicGrowIndex]='所谓长大';
+  groups.find(g=>g.includes(28)).push(vicGrowIndex);
+  chinese.push(vicGrowIndex);
+}
+</script><script src="app.js?v=16"></script><script>if(typeof render!=="function"){const copy={
 ko:['일상의 작은 순간과 오래 마음에 남은 이야기를 노래하는 Vic입니다.','전곡 이어듣기','전체 곡','쇼츠','발매곡','곡 검색','신곡','뮤직비디오','직접 부른 버전','발매 예정','닫기','공유','검색 결과가 없어요.','사이트에서 재생','졸업 선물은 원래 없는 줄 알았대요. 한참 지나 언니가 받은 목걸이와 반지 얘기를 듣기 전까지는요. 둘째로 자란 지인이 들려준 이야기예요.','처음엔 여기도 저기도 집 같지 않았어요. 그런데 어느 날 고향에 갔다가, 문득 여기로 돌아오고 싶어졌어요.','발매 신청 완료','듣기','첫 싱글','링크 복사 완료','음원 발매일','유튜브에서 보기'],
 en:['I’m Vic. I write songs about everyday moments and the stories that stay with me.','Play all songs','Songs','Shorts','Released','Search','New','Music video','My voice version','Upcoming','Close','Share','No songs found.','Play here','A friend who grew up as the middle child thought her family didn’t do graduation gifts. Years later, her big sister mentioned a necklace. And a ring.','At first, neither place felt like home. Then I went back to my hometown and caught myself wishing I could come back here.','Submitted for release','Listen','Debut single','Link copied','Release date','Watch on YouTube'],
 zh:['我是 Vic。我把日常生活中的小事和久久难忘的故事写成歌。','连续播放','全部歌曲','短视频','已发行','搜索','新歌','音乐视频','我的演唱版','即将发行','关闭','分享','未找到歌曲。','在这里播放','我的朋友在家排行老二。她一直以为家里没有送毕业礼物的习惯，直到多年以后，姐姐提起了那条项链和那枚戒指。','起初，哪里都不像家。直到有一天回到故乡，我才发现自己想回到这里。','已提交发行','收听','首支单曲','链接已复制','发行日期','在 YouTube 观看']};
