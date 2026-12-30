@@ -27,7 +27,7 @@ dialog{padding:0;border:1px solid #ffffff23;border-radius:18px;background:#15213
 @media(max-width:350px){.platforms a{padding-inline:3px;font-size:11px}}
 </style></head><body>
 <header><div class="wrap row"><a class="brand" href="https://vicsmusicstudio.github.io/"><img src="moon.webp" alt="">Vic’s Music</a><nav><button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="zh">中文</button></nav><button id="share"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg></button></div></header>
-<main class="wrap"><section class="hero"><small>VIC MUSIC STUDIO</small><h1>Vic</h1><p data-t="0"></p><div class="row"><a class="play" href="https://www.youtube.com/playlist?list=PLV3_mB20ZvfM" target="_blank" rel="noopener"><i></i><span data-t="1"></span></a><a class="spotify" href="https://open.spotify.com/artist/5z9RV1VWrQM6yLtFXWNhFS" target="_blank" rel="noopener">Spotify ↗</a></div></section>
+<main class="wrap"><section class="hero"><small>VIC MUSIC STUDIO</small><h1>Vic</h1><p data-t="0"></p><div class="row"><a class="play" href="https://www.youtube.com/playlist?list=PLV3_mB20ZvfM" target="_blank" rel="noopener"><i></i><span data-t="1"></span></a><a id="cnListen" href="https://vicsmusicstudio.coydove128.chatgpt.site/cn/" style="color:#ffdcad">中文歌曲</a><a class="spotify" href="https://open.spotify.com/artist/5z9RV1VWrQM6yLtFXWNhFS" target="_blank" rel="noopener">Spotify ↗</a></div></section>
 <div class="bar row"><div id="tabs"></div><label><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search"></label></div>
 <div id="list"></div>
 <aside id="player" hidden></aside>
@@ -75,7 +75,7 @@ for(const [i,original,id,duration,title] of [
   groups.find(g=>g.includes(original)).push(i);
   chinese.push(i);
 }
-</script><script src="app.js?v=19"></script><script>if(typeof render!=="function"){const copy={
+</script><script>if(typeof render!=="function"){const copy={
 ko:['일상의 작은 순간과 오래 마음에 남은 이야기를 노래하는 Vic입니다.','전곡 이어듣기','전체 곡','쇼츠','발매곡','곡 검색','신곡','뮤직비디오','직접 부른 버전','발매 예정','닫기','공유','검색 결과가 없어요.','사이트에서 재생','졸업 선물은 원래 없는 줄 알았대요. 한참 지나 언니가 받은 목걸이와 반지 얘기를 듣기 전까지는요. 둘째로 자란 지인이 들려준 이야기예요.','처음엔 여기도 저기도 집 같지 않았어요. 그런데 어느 날 고향에 갔다가, 문득 여기로 돌아오고 싶어졌어요.','발매 신청 완료','듣기','첫 싱글','링크 복사 완료','음원 발매일','유튜브에서 보기'],
 en:['I’m Vic. I write songs about everyday moments and the stories that stay with me.','Play all songs','Songs','Shorts','Released','Search','New','Music video','My voice version','Upcoming','Close','Share','No songs found.','Play here','A friend who grew up as the middle child thought her family didn’t do graduation gifts. Years later, her big sister mentioned a necklace. And a ring.','At first, neither place felt like home. Then I went back to my hometown and caught myself wishing I could come back here.','Submitted for release','Listen','Debut single','Link copied','Release date','Watch on YouTube'],
 zh:['我是 Vic。我把日常生活中的小事和久久难忘的故事写成歌。','连续播放','全部歌曲','短视频','已发行','搜索','新歌','音乐视频','我的演唱版','即将发行','关闭','分享','未找到歌曲。','在这里播放','我的朋友在家排行老二。她一直以为家里没有送毕业礼物的习惯，直到多年以后，姐姐提起了那条项链和那枚戒指。','起初，哪里都不像家。直到有一天回到故乡，我才发现自己想回到这里。','已提交发行','收听','首支单曲','链接已复制','发行日期','在 YouTube 观看']};
@@ -164,11 +164,11 @@ function languageUI(l){
 const [title,body]={ko:['당신의 이야기, 나의 노래','마음에 남은 순간을 들려주세요. 보내주신 사연 중 일부를 노래로 만들어요.'],en:['Your Story, My Song','Tell me about a moment that stayed with you. I turn selected stories into songs.'],zh:['把你的故事写成歌','告诉我一个难忘的瞬间。我会选出一些故事写成歌。']}[l];
 invite.querySelector('strong').textContent=title;invite.querySelector('span').textContent=body;invite.querySelector('b').textContent=labels[l][2]+' ↗';
 
-lang=l;t=copy[l];$('#storyLink').textContent=labels[l][2]+' ↗';document.documentElement.lang=l;
+lang=l;t=copy[l];const cn=document.getElementById('cnListen');if(cn)cn.textContent=({ko:'중국어곡 듣기',zh:'中文歌曲随身听',en:'Mandarin songs'})[l];$('#storyLink').textContent=labels[l][2]+' ↗';document.documentElement.lang=l;
 all('[data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===l);b.onclick=()=>{languageUI(b.dataset.l);try{localStorage.setItem('vicLang',lang)}catch{}}});
 all('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('#tabs').innerHTML=[...t.slice(2,5),labels[l][3]].map(s=>'<button>'+s+'</button>').join('');
 all('#tabs button').forEach((b,i)=>b.onclick=()=>{mode=i;search.value='';render()});search.placeholder=search.ariaLabel=t[5];$('#close').ariaLabel=t[10];$('#share').ariaLabel=t[11];render()}
-search.oninput=render;languageUI(Object.hasOwn(copy,lang)?lang:'en');
+search.oninput=render;languageUI(Object.prototype.hasOwnProperty.call(copy,lang)?lang:'en');
 $('#share').onclick=async()=>{try{if(navigator.share)return await navigator.share({title:document.title,url:location.href});await navigator.clipboard.writeText(location.href);let b=$('#share'),old=b.innerHTML;b.textContent='✓';b.disabled=true;setTimeout(()=>{b.innerHTML=old;b.disabled=false},1800)}catch(e){if(e.name!=='AbortError')prompt(t[11],location.href)}};
 all('footer a').forEach(a=>{a.target='_blank';a.rel='noopener'})
 
