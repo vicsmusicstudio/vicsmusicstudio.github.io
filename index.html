@@ -25,6 +25,46 @@ dialog{padding:0;border:1px solid #ffffff23;border-radius:18px;background:#15213
 @media(min-width:1001px) and (max-width:1110px){.platforms a{font-size:12px;padding-inline:4px}}
 @media(max-width:700px){#player{right:3vw;bottom:6px}.sectionTitle{font-size:17px}.song .item img{width:46px;height:46px}.platforms a{font-size:12px}.profile{font-size:12px}}
 @media(max-width:350px){.platforms a{padding-inline:3px;font-size:11px}}
+/* Localized recordings of one song stay together. */
+#list.songGroups{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,60px);align-items:start}
+#list.clipGroups{display:block}
+.groupCount{display:flex;align-items:baseline;gap:14px;grid-column:1/-1;padding:1rem 0 .5rem}
+.groupCount h2,.vocalIndex h2,.clipSet h3{font-size:1.16rem;color:#ffe5bd;margin:0}
+.groupCount>span{font-size:.9rem;color:var(--dim)}
+.family{display:grid;grid-template-columns:clamp(80px,8.4vw,106px) minmax(0,1fr);gap:0 clamp(12px,1.4vw,20px);align-items:center;padding:20px 0;border:0;border-top:1px solid var(--line)}
+.recordArt{display:block;align-self:start;border-radius:10px;overflow:hidden;margin-top:4px}
+.recordArt img{display:block;aspect-ratio:1;width:100%;object-fit:cover}
+.recordArt:hover img{filter:brightness(1.12)}
+.recording{display:flex;align-items:center;gap:.7rem;min-height:48px}
+.recording+.recording{border-top:1px solid #ffffff0e}
+.versionTitle{display:grid;grid-template-columns:3.45rem 1fr auto;align-items:center;gap:.55rem;text-align:left;flex:1;min-width:0;min-height:46px;padding:6px 0}
+.versionLabel{color:var(--gold);font-size:.875rem;font-weight:550;letter-spacing:0}
+.versionTitle b{display:block;font-size:1rem;line-height:1.35;font-weight:600;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+.versionTitle b[lang=zh]{word-break:normal;letter-spacing:.01em}
+.versionTitle:hover b,.matched .versionTitle b,.vocalIndex button:hover{color:var(--gold)}
+.versionTitle small{display:block;color:#c2cfe0;font-size:.81rem;letter-spacing:0;font-weight:450;margin-top:3px}
+.versionTitle time{font-size:.875rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.recording .playHere{font-size:0;gap:0;width:36px;min-height:36px;padding:0 0 0 2px;border-radius:50%}
+.recording .playHere i{border-left-width:10px;border-block-width:6px}
+.recordStores{grid-column:2;margin-top:5px;font-size:.875rem}
+.recordStores summary{color:#c1cbda;display:inline-flex;gap:10px;align-items:center;margin:0;padding:6px 0;list-style:none}
+.recordStores summary::-webkit-details-marker{display:none}
+.recordStores summary:after{content:'';width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin-bottom:4px}
+.recordStores[open] summary:after{transform:rotate(225deg);margin:4px 0 0}
+.recordStores summary:hover,.recordStores[open] summary{color:var(--gold)}
+.linkSet{margin:10px 0 15px}.linkSet strong{font-weight:500}
+.linkSet .platforms a{white-space:normal;display:flex;align-items:center;padding:8px;font-size:.875rem}
+.linkSet .platforms a:before{flex:none}
+.vocalIndex{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,60px);padding:24px 0;border-top:1px solid var(--line)}
+.vocalIndex h2{grid-column:1/-1;margin:0 0 10px}
+.vocalIndex button{display:grid;grid-template-columns:3.5rem auto;gap:10px;align-items:center;text-align:left;border-bottom:1px solid var(--line);padding:14px 0}
+.clipSet{padding:18px 0;border-top:1px solid var(--line)}
+.clipStrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px;margin-top:15px}
+.clip img{aspect-ratio:9/16;width:100%;display:block;object-fit:cover;border-radius:9px}
+.clip span{display:block;color:var(--gold);margin:8px 0 3px;font-size:.875rem}.clip b{font-size:.9rem;line-height:1.35;display:block;overflow-wrap:anywhere}
+.versions{flex-wrap:wrap}.versions button{font-size:.9rem;min-height:40px}
+@media(max-width:1000px){#list.songGroups,.vocalIndex{grid-template-columns:minmax(0,1fr)}.family{grid-template-columns:100px minmax(0,1fr);gap:0 18px}}
+@media(max-width:580px){.family{grid-template-columns:clamp(54px,17.4vw,82px) minmax(0,1fr);gap:0 10px;padding:15px 0}.recording{gap:6px;min-height:48px}.versionTitle{grid-template-columns:2.95rem 1fr;gap:5px}.versionTitle b{font-size:.96rem}.versionLabel{font-size:.8125rem}.versionTitle time{display:none}.recordStores[open]{grid-column:1/-1}.recordStores[open] summary{margin-left:calc(clamp(54px,17.4vw,82px) + 10px)}.clipStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.groupCount{padding-top:12px}.recording .playHere{width:34px;min-height:34px}}
 </style></head><body>
 <header><div class="wrap row"><a class="brand" href="https://vicsmusicstudio.github.io/"><img src="moon.webp" alt="">Vic’s Music</a><nav><button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="zh">中文</button></nav><button id="share"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg></button></div></header>
 <main class="wrap"><section class="hero"><small>VIC MUSIC STUDIO</small><h1>Vic</h1><p data-t="0"></p><div class="row"><a class="play" href="https://www.youtube.com/playlist?list=PLV3_mB20ZvfM" target="_blank" rel="noopener"><i></i><span data-t="1"></span></a><a id="cnListen" href="https://vicsmusicstudio.coydove128.chatgpt.site/cn/" style="color:#ffdcad">中文歌曲</a><a class="spotify" href="https://open.spotify.com/artist/5z9RV1VWrQM6yLtFXWNhFS" target="_blank" rel="noopener">Spotify ↗</a></div></section>
@@ -39,7 +79,7 @@ dialog{padding:0;border:1px solid #ffffff23;border-radius:18px;background:#15213
 <a href="https://www.rednote.com/user/profile/6b2d51c4000000003702906c"><b>小红书</b> Rednote</a></div>
 <p>© Vic Music Studio</p></footer></main>
 <dialog><button id="close">×</button><section id="detail"></section></dialog>
-<script src="music.js?v=mars-YQHmDq_yebk"></script><script>if(typeof videos==="undefined"){const videos=[["-KGUg5HV_cg","29s","She thought her family didn’t do graduation gifts…"],["5oKdlK3sbck","2:58","Vic – I Was Fine Till You Told Me (Official Music Video)"],["zf2G12TR9_g","29s","언니는 졸업 선물로 목걸이에 반지까지 받았다고?"],["LPs8PXQiWM8","38s","고향에 왔는데 왜 집에 가고 싶을까?"],["dZIln-T7tSM","3:35","어쩌다 여기가 집이 됐네 - Vic (Official MV)"],["W8Ja_lhR4Dk","2:56","첫째는 처음이라, 막내는 막내라… 그럼 나는? 😂"],["j9I4ZxRePns","23s","Same chorus, two voices. Which one stays with you?"],["3nIYfboOBrI","3:20","Vic – Just Getting By (My Voice Ver.)"],["md6sCz9r80M","27s","휴대폰에 직접 부른 노래가 AI 커버가 되기까지"],["X9myr1oiVoM","23s","같은 후렴, 두 목소리. 어느 쪽이 더 좋아요?"],["jH6zgGTUeDk","3:13","Vic – 그냥 살고 있는데 (My Voice Ver.)"],["ksGXKabdBLk","31s","아빠, 이제는 조금 쉬셔도 돼요"],["_e5Imh5oyJM","30s","헤어졌다고 사랑했던 날들까지 거짓이 될까?"],["G4ybfh8be0E","23s","넌 어떻게 살고 싶어?"],["jBIPEEiggW4","3:20","Vic – Just Getting By"],["jCwhT31Bm9A","4:50","Vic – Dear Santa, We Grew Up"],["JDxXOgSpjtY","4:48","Vic – 大人的圣诞歌 (슬픈 어른의 캐롤 中文版)"],["kgpm5rZA2IU","4:37","Vic – 슬픈 어른의 캐롤"],["JZH-Kax0jdU","4:48","Vic – 趁我们还没恨彼此 (우리, 미워하기 전에)"],["YBBtcO9Z8eI","35s","엄마가 되고 나서야 딸이 되는 법을 배웠어요"],["q0lKLpkO9n0","37s","下辈子，我想做您的女儿"],["bRYGYtnGZ8o","5:05","Vic - 我们真的尽力了吗 (우리는 정말 최선을 다했을까)"],["btiRdOKSFu4","4:53","Vic - 우리는 정말 최선을 다했을까"],["O7-Cp0OuFlk","4:49","Vic - 우리, 미워하기 전에"],["yCDzGd7FqQI","22s","다들 꿈을 좇는데, 나만 내일을 걱정해."],["nEhWg_25KKY","20s","열심히 살고 싶었던 적은 없는데, 어쩌다 어른이 됐다."],["E81z9atO-QQ","20s","불행하진 않은데 행복하냐고 물으면"],["JUl79HFOWJE","3:46","Vic – 我只是活着而已"],["zU7ZRA6rNhQ","3:35","Vic – 어른이 되는 건"],["VbTFntGEpwE","3:54","Vic – 당신의 나이를 지나고 나면"],["n8jbGzSWMlg","3:33","Vic – 돌아갈 곳이 남아 있다면"],["6c7IMnU97Bc","3:12","Vic – 그냥 살고 있는데"],["cLsSOMIeXK0","6:29","爸爸，您也该歇一歇了"],["jL7YGf875pg","6:03","谢谢您，妈妈"]];
+<script src="music.js?v=mars-YQHmDq_yebk.groups1"></script><script>if(typeof videos==="undefined"){const videos=[["-KGUg5HV_cg","29s","She thought her family didn’t do graduation gifts…"],["5oKdlK3sbck","2:58","Vic – I Was Fine Till You Told Me (Official Music Video)"],["zf2G12TR9_g","29s","언니는 졸업 선물로 목걸이에 반지까지 받았다고?"],["LPs8PXQiWM8","38s","고향에 왔는데 왜 집에 가고 싶을까?"],["dZIln-T7tSM","3:35","어쩌다 여기가 집이 됐네 - Vic (Official MV)"],["W8Ja_lhR4Dk","2:56","첫째는 처음이라, 막내는 막내라… 그럼 나는? 😂"],["j9I4ZxRePns","23s","Same chorus, two voices. Which one stays with you?"],["3nIYfboOBrI","3:20","Vic – Just Getting By (My Voice Ver.)"],["md6sCz9r80M","27s","휴대폰에 직접 부른 노래가 AI 커버가 되기까지"],["X9myr1oiVoM","23s","같은 후렴, 두 목소리. 어느 쪽이 더 좋아요?"],["jH6zgGTUeDk","3:13","Vic – 그냥 살고 있는데 (My Voice Ver.)"],["ksGXKabdBLk","31s","아빠, 이제는 조금 쉬셔도 돼요"],["_e5Imh5oyJM","30s","헤어졌다고 사랑했던 날들까지 거짓이 될까?"],["G4ybfh8be0E","23s","넌 어떻게 살고 싶어?"],["jBIPEEiggW4","3:20","Vic – Just Getting By"],["jCwhT31Bm9A","4:50","Vic – Dear Santa, We Grew Up"],["JDxXOgSpjtY","4:48","Vic – 大人的圣诞歌 (슬픈 어른의 캐롤 中文版)"],["kgpm5rZA2IU","4:37","Vic – 슬픈 어른의 캐롤"],["JZH-Kax0jdU","4:48","Vic – 趁我们还没恨彼此 (우리, 미워하기 전에)"],["YBBtcO9Z8eI","35s","엄마가 되고 나서야 딸이 되는 법을 배웠어요"],["q0lKLpkO9n0","37s","下辈子，我想做您的女儿"],["bRYGYtnGZ8o","5:05","Vic - 我们真的尽力了吗 (우리는 정말 최선을 다했을까)"],["btiRdOKSFu4","4:53","Vic - 우리는 정말 최선을 다했을까"],["O7-Cp0OuFlk","4:49","Vic - 우리, 미워하기 전에"],["yCDzGd7FqQI","22s","다들 꿈을 좇는데, 나만 내일을 걱정해."],["nEhWg_25KKY","20s","열심히 살고 싶었던 적은 없는데, 어쩌다 어른이 됐다."],["E81z9atO-QQ","20s","불행하진 않은데 행복하냐고 물으면"],["JUl79HFOWJE","3:46","Vic – 我只是活着而已"],["zU7ZRA6rNhQ","3:35","Vic – 어른이 되는 건"],["VbTFntGEpwE","3:54","Vic – 당신의 나이를 지나고 나면"],["n8jbGzSWMlg","3:33","Vic – 돌아갈 곳이 남아 있다면"],["6c7IMnU97Bc","3:12","Vic – 그냥 살고 있는데"],["cLsSOMIeXK0","6:29","爸爸，您也该歇一歇了"],["jL7YGf875pg","6:03","谢谢您，妈妈"]];
 videos.length=Math.max(videos.length,36);
 videos[35]=['00HySMiHG8o','4:29','Vic – 等我过了你当年的年纪 | 당신의 나이를 지나고 나면 (中文版) Official MV'];
 videos[34]=['ckC_Fxdgpcc','5:32','Vic – 참 좋은 사람들을 만났어요 (Official MV)'];
@@ -120,6 +160,9 @@ if(!document.querySelector(".mars-single[data-global]")){
     banner.querySelector('small').textContent='VIC　/　'+item.label;
     banner.querySelector('h2').textContent=item.name;
     banner.querySelector('img').alt=item.name+' · Vic';
+    const sleeve = item.lang==='ko'?'Vic-Mars':'Vic-Mars-'+(item.lang==='zh'?'ZH':'EN');
+    banner.querySelector('img').src=sleeve+'.webp';
+    banner.querySelector('a').href=sleeve+(item.lang==='ko'?'-Cover':'')+'.jpg';
     const txt=banner.querySelector('p');
     txt.lang=item.lang;txt.textContent=item.teaser;
     const watch=banner.querySelector('.mars-watch');
@@ -156,7 +199,7 @@ function services(i){
  return '<div class="platforms">'+platforms.filter(a=>a[1]).map(([n,u])=>'<a target="_blank" rel="noopener" aria-label="'+names[i]+' · '+n+'" href="'+u+'">'+n+' ↗</a>').join('')+'</div>'
 }
 function player(i){
- const title=names[i]||videos[i][2];
+ const title=names[i]||names[Object.keys(voice).find(k=>voice[k]===i)]||videos[i][2];
  return '<button class="playHere" data-play="'+i+'" aria-label="'+labels[lang][4]+' · '+title+'"><i></i>'+t[17]+'</button>'
 }
 function playHere(i){
@@ -165,53 +208,90 @@ function playHere(i){
  box.hidden=false;$('#dismiss').onclick=()=>{box.innerHTML='';box.hidden=true};$('#dismiss').focus({preventScroll:true})
 }
 const date=i=>new Date(dates[i]+'T12:00:00').toLocaleDateString(lang,{year:'numeric',month:'short',day:'numeric'});
-const group=i=>groups.find(g=>g.includes(i)),ordered=g=>[...g].sort((a,b)=>+(language(b)==={ko:'KR',en:'EN',zh:'中文'}[lang]) - +(language(a)==={ko:'KR',en:'EN',zh:'中文'}[lang]));
+const group=i=>groups.find(g=>g.includes(i));
 const yt=i=>'https://www.youtube.com/watch?v='+videos[i][0],short=i=>'https://www.youtube.com/shorts/'+videos[i][0];
 const anchor=(url,title,sub='')=>'<a class="service" target="_blank" rel="noopener" href="'+url+'">'+title+'<span>'+sub+' ↗</span></a>';
 const picture=url=>'<img src="'+url+'" alt="">';
+const languageOrder=['KR','中文','EN'];
+const nativeName={KR:'한국어','中文':'中文',EN:'English'};
+const localeOf=i=>({KR:'ko','中文':'zh',EN:'en'})[language(i)];
+const inOrder=g=>[...g].sort((i,j)=>languageOrder.indexOf(language(i))-languageOrder.indexOf(language(j)));
+const released=i=>Boolean(i===23||links[i]?.some(Boolean)||amazon[i]);
+const lookupTitle=s=>s.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,'');
+const collectionText={
+ ko:['곡','개 버전','음원 사이트','곡 정보','뮤비','곡명으로 검색','개 쇼츠'],
+ zh:['首歌','个版本','音乐平台','歌曲详情','音乐视频','搜索歌名','个短视频'],
+ en:[' songs',' versions','Streaming links','Song details','Video','Search by title',' Shorts']
+};
+function songGroups(query,view){
+ const found=[];
+ for(const raw of groups){
+  const g=inOrder(raw.filter(i=>videos[i]));
+  const matches=i=>lookupTitle(names[i]).includes(query);
+  const match=g.some(matches);
+  const ids=g.filter(i=>view===2?released(i):view===3?!!videos[voice[i]]:true);
+  if(view===1){
+   const clips=g.flatMap(i=>(shorts[i]||[]).filter(v=>videos[v]&&(match||lookupTitle(videos[v][2]).includes(query))).map(v=>[i,v]));
+   if(clips.length)found.push({g,ids,clips});
+  }else if(ids.length && (match||ids.some(i=>voice[i]!=null&&lookupTitle(labels[lang][3]+' My Voice').includes(query)))){
+   found.push({g,ids});
+  }
+ }
+ if(view===2){
+  const newest=row=>row.ids.map(i=>dates[i]||'').sort().pop();
+  found.sort((a,b)=>newest(b).localeCompare(newest(a)));
+ }
+ return found;
+}
 function render(){
-let q=search.value.trim().normalize().toLowerCase().replaceAll(' ',''),has=s=>s.normalize().toLowerCase().replaceAll(' ','').includes(q);
-list.className=mode===1?'short':'';
-all('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
-let html='';
-if(mode===1){
-videos.forEach(([id,len,title],i)=>{if(!len.endsWith('s'))return;
-let song=Number(Object.keys(shorts).find(k=>shorts[k].includes(i)));
-if(has(title+names[song]))html+='<a target="_blank" rel="noopener" class="item" href="'+short(i)+'">'+picture(art(i))+'<b>'+title+'</b><span>'+names[song]+' · '+len+' ↗</span></a>'})
-}else{
-// Classify the exact recording. 23 was confirmed released directly by Vic.
-const live=i=>i===23||links[i]?.some(Boolean)||amazon[i];
-const mains=groups.flat().filter(i=>videos[i]);
-const released=mains.filter(live).sort((a,b)=>(dates[b]||'').localeCompare(dates[a]||''));
-const ownTracks=Object.keys(voice).map(Number).reverse();
-const rest=mains.filter(i=>!live(i)&&voice[i]!==i);
-for(const [idx,ids] of [[0,released],[3,ownTracks],[1,rest]]){
- if((mode===2&&idx!==0)||(mode===3&&idx!==3))continue;
- let rows='';
- for(const i of ids){
- const versions=idx===3?[voice[i]]:[i];
- for(const v of versions){
- if(!videos[v])continue;
- const own=v===voice[i], badge=own?labels[lang][3]:'';
- if(!has(names[i]+' '+badge+(own?' My Voice':'')))continue;
- const meta=(i===released[0]&&v===i?'<em>'+t[6]+'</em>':'')+language(i)+' · '+videos[v][1]+(own?' · '+badge:'');
- rows+='<article class="song"><div class="row"><button class="item" data-song="'+v+'">'+picture(art(v))+'<div><b>'+names[i]+'</b><span>'+meta+'</span></div></button>'+player(v)+'</div>'+(v===i?services(i):'')+'</article>';
+ const q=lookupTitle(search.value),c=collectionText[lang],rows=songGroups(q,mode);
+ const preferred=ids=>ids.find(i=>q&&lookupTitle(names[i]).includes(q))??ids.find(i=>localeOf(i)===lang)??ids[0];
+ const label=(i)=>'<span class="versionLabel" lang="'+localeOf(i)+'">'+nativeName[language(i)]+'</span>';
+ const n=rows.reduce((a,r)=>a+(mode===1?r.clips:r.ids).length,0);
+ const count=(num,key)=>lang==='en'&&num===1?'1 '+({0:'song',1:'version',6:'Short'})[key]:num+c[key];
+ const heading=[t[2],t[3],labels[lang][0],labels[lang][3]][mode];
+ list.className=mode===1?'clipGroups':'songGroups';
+ all('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+ let html=rows.length?'<div class="groupCount"><h2>'+heading+'</h2><span>'+count(rows.length,0)+' · '+count(n,mode===1?6:1)+'</span></div>':'';
+ for(const {g,ids,clips} of rows){
+  const lead=preferred(ids),imageIndex=mode===3?voice[lead]:lead;
+  if(mode===1){
+   html+='<section class="clipSet"><h3>'+names[lead]+'</h3><div class="clipStrip">';
+   for(const [i,v] of clips)html+='<a class="clip" href="'+short(v)+'" target="_blank" rel="noopener">'+picture(art(v))+'<span>'+nativeName[language(i)]+' · '+videos[v][1]+'</span><b>'+videos[v][2]+'</b></a>';
+   html+='</div></section>';
+   continue;
+  }
+  const artIndex=mode===3?imageIndex:g[0];
+  html+='<article class="song family" data-group="'+g[0]+'" aria-label="'+names[lead]+'"><button class="recordArt" data-song="'+imageIndex+'" aria-label="'+c[3]+' · '+names[lead]+'">'+picture(art(artIndex))+'</button><div class="recordings">';
+  let linksByLanguage='';
+  for(const i of ids){
+   const v=mode===3?voice[i]:i,own=v===voice[i];
+   const meta=(own&&mode!==3?'<small>'+labels[lang][3]+'</small>':'');
+   const accent=q&&lookupTitle(names[i]).includes(q)?' matched':'';
+   html+='<div class="recording'+accent+'"><button class="versionTitle" data-song="'+v+'" aria-haspopup="dialog">'+label(i)+'<span><b lang="'+localeOf(i)+'">'+names[i]+'</b>'+meta+'</span><time>'+videos[v][1]+'</time></button>'+player(v)+'</div>';
+   if(v===i&&released(i)&&services(i))linksByLanguage+='<div class="linkSet"><strong>'+nativeName[language(i)]+' · '+names[i]+'</strong>'+services(i)+'</div>';
+  }
+  html+='</div>';
+  if(linksByLanguage)html+='<details class="recordStores"><summary>'+c[2]+'</summary>'+linksByLanguage+'</details>';
+  html+='</article>';
  }
+ if(mode===0){
+  const own=rows.flatMap(r=>r.ids).filter(i=>videos[voice[i]]);
+  if(own.length)html+='<section class="vocalIndex"><h2>'+labels[lang][3]+'</h2>'+own.map(i=>'<button data-song="'+voice[i]+'">'+label(i)+'<span>'+names[i]+'</span></button>').join('')+'</section>';
  }
- if(rows)html+='<h2 class="sectionTitle">'+labels[lang][idx]+'</h2>'+rows;
+ list.innerHTML=html||'<p>'+t[12]+'</p>';
+ list.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playHere(+b.dataset.play));
+ list.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>openSong(+b.dataset.song));
 }
-}
-list.innerHTML=html||'<p>'+t[12]+'</p>';
-all('[data-play]').forEach(b=>b.onclick=()=>playHere(+b.dataset.play));all('[data-song]').forEach(b=>b.onclick=()=>openSong(+b.dataset.song))}
 function openSong(i){
 const source=Object.keys(voice).map(Number).find(k=>voice[k]===i&&k!==i);
 if(source!==undefined){
 detail.innerHTML=picture(art(i))+'<h2>'+names[source]+'</h2><p>'+labels[lang][3]+'</p>'+player(i)+anchor(yt(i),t[8],videos[i][1]);
 detail.querySelector('[data-play]').onclick=()=>{modal.close();playHere(i)};if(!modal.open)modal.showModal();modal.scrollTop=0;return;
 }
-const g=group(i).filter(x=>videos[x]||links[x]),v=videos[i],s=links[i];
+const g=inOrder(group(i).filter(x=>videos[x]||links[x])),v=videos[i],s=links[i];
 let html=picture(art(i))+'<h2>'+names[i]+'</h2><div class="meta">Vic · '+language(i)+(links[i]&&dates[i]&&links[i].some(Boolean)&&new Date(dates[i]+'T00:00:00')<=new Date()?' · '+date(i):'')+'</div>';
-if(g.length>1)html+='<div class="versions">'+g.map(x=>'<button aria-pressed="'+(x===i)+'" data-v="'+x+'">'+language(x)+'</button>').join('')+'</div>';
+if(g.length>1)html+='<div class="versions">'+g.map(x=>'<button aria-pressed="'+(x===i)+'" data-v="'+x+'">'+nativeName[language(x)]+'</button>').join('')+'</div>';
 if(g.includes(5)||g.includes(4))html+='<p>'+t[g.includes(4)?15:14]+'</p>';
 if(voice[i]===i)html+='<p>'+({ko:'제 목소리로 만든 수노 커버예요.',en:'Made with my own voice in Suno.',zh:'用我自己的声音在 Suno 制作的翻唱。'})[lang]+'</p>';if(v)html+=player(i)+anchor(yt(i),t[21],v[1]);
 if(voice[i] && voice[i]!==i)html+='<h3>'+t[8]+'</h3>'+player(voice[i])+anchor(yt(voice[i]),t[8],videos[voice[i]][1]);
@@ -231,7 +311,7 @@ invite.querySelector('strong').textContent=title;invite.querySelector('span').te
 lang=l;t=copy[l];const cn=document.getElementById('cnListen');if(cn)cn.textContent=({ko:'중국어곡 듣기',zh:'中文歌曲随身听',en:'Mandarin songs'})[l];$('#storyLink').textContent=labels[l][2]+' ↗';document.documentElement.lang=l;
 all('[data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===l);b.onclick=()=>{languageUI(b.dataset.l);try{localStorage.setItem('vicLang',lang)}catch{}}});
 all('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('#tabs').innerHTML=[...t.slice(2,5),labels[l][3]].map(s=>'<button>'+s+'</button>').join('');
-all('#tabs button').forEach((b,i)=>b.onclick=()=>{mode=i;search.value='';render()});search.placeholder=search.ariaLabel=t[5];$('#close').ariaLabel=t[10];$('#share').ariaLabel=t[11];render()}
+all('#tabs button').forEach((b,i)=>b.onclick=()=>{mode=i;search.value='';render()});search.placeholder=search.ariaLabel=collectionText[l][5];$('#close').ariaLabel=t[10];$('#share').ariaLabel=t[11];render()}
 search.oninput=render;languageUI(Object.prototype.hasOwnProperty.call(copy,lang)?lang:'en');
 $('#share').onclick=async()=>{try{if(navigator.share)return await navigator.share({title:document.title,url:location.href});await navigator.clipboard.writeText(location.href);let b=$('#share'),old=b.innerHTML;b.textContent='✓';b.disabled=true;setTimeout(()=>{b.innerHTML=old;b.disabled=false},1800)}catch(e){if(e.name!=='AbortError')prompt(t[11],location.href)}};
 all('footer a').forEach(a=>{a.target='_blank';a.rel='noopener'})
