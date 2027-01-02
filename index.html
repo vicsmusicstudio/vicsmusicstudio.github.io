@@ -87,7 +87,7 @@ const names={
 1:'I Was Fine Till You Told Me',5:'괜히 알았네',4:'어쩌다 여기가 집이 됐네',31:'그냥 살고 있는데',14:'Just Getting By',27:'我只是活着而已',15:'Dear Santa, We Grew Up',16:'大人的圣诞歌',17:'슬픈 어른의 캐롤',18:'趁我们还没恨彼此',23:'우리, 미워하기 전에',21:'我们真的尽力了吗',22:'우리는 정말 최선을 다했을까',28:'어른이 되는 건',29:'당신의 나이를 지나고 나면',30:'돌아갈 곳이 남아 있다면',32:'爸爸，您也该歇一歇了',33:'谢谢您，妈妈',34:'참 좋은 사람들을 만났어요',35:'等我过了你当年的年纪'};
 const groups=[[5,1],[4],[31,14,27],[17,15,16],[23,18],[28],[22,21],[29,35],[30],[33],[32],[34]];
 const english=[1,14,15],chinese=[16,18,21,27,32,33,35],language=i=>english.includes(i)?'EN':chinese.includes(i)?'中文':'KR';
-const art=i=>i>=51&&i<=53?'https://vicsmusicstudio.coydove128.chatgpt.site/t'+i+'.jpg':i===45?'https://vicsmusicstudio.coydove128.chatgpt.site/Vic-Mars.webp':i===46?'https://vicsmusicstudio.coydove128.chatgpt.site/t46.jpg':i>=39&&i<=44?'https://i.ytimg.com/vi/'+videos[i][0]+'/hqdefault.jpg':({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'t34.jpg',35:'https://i.ytimg.com/vi/00HySMiHG8o/hqdefault.jpg',38:'https://i.ytimg.com/vi/TEz72HRIOkw/hqdefault.jpg'})[i]||'t'+i+'.jpg';
+const art=i=>i>=54&&i<=56?art(i-3):i>=51&&i<=53?'https://vicsmusicstudio.coydove128.chatgpt.site/t'+i+'.jpg':i===45?'https://vicsmusicstudio.coydove128.chatgpt.site/Vic-Mars.webp':i===46?'https://vicsmusicstudio.coydove128.chatgpt.site/t46.jpg':i>=39&&i<=44?'https://i.ytimg.com/vi/'+videos[i][0]+'/hqdefault.jpg':({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'t34.jpg',35:'https://i.ytimg.com/vi/00HySMiHG8o/hqdefault.jpg',38:'https://i.ytimg.com/vi/TEz72HRIOkw/hqdefault.jpg'})[i]||'t'+i+'.jpg';
 const dates={45:'2027-01-01',39:'2026-12-30',40:'2026-12-30',41:'2026-12-30',42:'2026-12-30',43:'2026-12-30',4:'2026-12-29',36:'2026-12-28',1:'2026-12-27',5:'2026-12-27',31:'2026-12-22',14:'2026-12-24',15:'2026-12-24',16:'2026-12-24',17:'2026-12-24',23:'2026-12-29',18:'2027-01-01',28:'2027-01-05',22:'2027-01-12',29:'2027-01-19',27:'2027-01-26',30:'2027-02-02',21:'2027-02-09',33:'2027-02-16',34:'2027-02-23',32:'2027-03-02',35:'2027-03-09'};
 const shorts={1:[0],5:[2],4:[3],14:[6,13],31:[8,9,24,25,26],32:[11],18:[12],33:[19,20]};
 const voice={1:1,14:7,31:10};
@@ -130,14 +130,21 @@ if(!document.querySelector(".mars-single[data-global]")){
   ];
 
   const clockIn = [
-    {i:51,lang:'ko',label:'KR',name:'내일은 네가 출근해',mv:'JaZWSjHabg8',time:'3:15',teaser:'코스트코에서 영수증을 받았습니다. 잠시 제가 알던 숫자 체계가 맞는지 의심했습니다. 다행히 숫자 체계에는 문제가 없었습니다. 제 잔고에 문제가 있었습니다. 그래서 노래를 썼습니다.'},
-    {i:52,lang:'zh',label:'中文',name:'明天换你去上班',mv:'IHSKRXmGM5Q',time:'3:04',teaser:'拿到 Costco 的小票后，我一度怀疑是不是连计数法都改了。查了一下，计数法没问题。有问题的是我的账户余额。于是我写了首歌。'},
-    {i:53,lang:'en',label:'EN',name:'Tomorrow, You Clock In',mv:'DTXbwqLy4qs',time:'3:13',teaser:'I looked at my Costco receipt and wondered if the number system had changed. I checked. The math was fine. My bank balance was not. So I wrote a song.'}
+    {i:51,lang:'ko',label:'KR',name:'내일은 네가 출근해',mv:'JaZWSjHabg8',clip:'CdrCCnp68co',duration:'19s',caption:'내 돈은 왜 일을 안 해? #Shorts',time:'3:15',teaser:'코스트코에서 영수증을 받았습니다. 잠시 제가 알던 숫자 체계가 맞는지 의심했습니다. 다행히 숫자 체계에는 문제가 없었습니다. 제 잔고에 문제가 있었습니다. 그래서 노래를 썼습니다.'},
+    {i:52,lang:'zh',label:'中文',name:'明天换你去上班',mv:'IHSKRXmGM5Q',clip:'TSycW81QfCg',duration:'20s',caption:'我的钱为什么不上班？ #Shorts',time:'3:04',teaser:'拿到 Costco 的小票后，我一度怀疑是不是连计数法都改了。查了一下，计数法没问题。有问题的是我的账户余额。于是我写了首歌。'},
+    {i:53,lang:'en',label:'EN',name:'Tomorrow, You Clock In',mv:'DTXbwqLy4qs',clip:'GnW8qZVGfmc',duration:'19s',caption:'Why am I the only one working? #Shorts',time:'3:13',teaser:'I looked at my Costco receipt and wondered if the number system had changed. I checked. The math was fine. My bank balance was not. So I wrote a song.'}
   ];
-  for(const {i,name,mv,time,lang} of clockIn){
+  for(const {i,name,mv,time,lang,clip,duration,caption} of clockIn){
     videos[i]=[mv,time,name];names[i]=name;
     const ids=lang==='zh'?chinese:lang==='en'?english:null;
     if(ids&&!ids.includes(i))ids.push(i);
+    const v=i+3;
+    if(!videos[v]||videos[v][0]===clip){
+      videos[v]=[clip,duration,caption];
+      if(ids&&!ids.includes(v))ids.push(v);
+      shorts[i] ||= [];
+      if(!shorts[i].includes(v))shorts[i].push(v);
+    }
   }
   if(!groups.some(g=>g.includes(51)))groups.unshift([51,52,53]);
   const family = groups.find(g=>g.includes(45));
