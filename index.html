@@ -87,7 +87,7 @@ const names={
 1:'I Was Fine Till You Told Me',5:'괜히 알았네',4:'어쩌다 여기가 집이 됐네',31:'그냥 살고 있는데',14:'Just Getting By',27:'我只是活着而已',15:'Dear Santa, We Grew Up',16:'大人的圣诞歌',17:'슬픈 어른의 캐롤',18:'趁我们还没恨彼此',23:'우리, 미워하기 전에',21:'我们真的尽力了吗',22:'우리는 정말 최선을 다했을까',28:'어른이 되는 건',29:'당신의 나이를 지나고 나면',30:'돌아갈 곳이 남아 있다면',32:'爸爸，您也该歇一歇了',33:'谢谢您，妈妈',34:'참 좋은 사람들을 만났어요',35:'等我过了你当年的年纪'};
 const groups=[[5,1],[4],[31,14,27],[17,15,16],[23,18],[28],[22,21],[29,35],[30],[33],[32],[34]];
 const english=[1,14,15],chinese=[16,18,21,27,32,33,35],language=i=>english.includes(i)?'EN':chinese.includes(i)?'中文':'KR';
-const art=i=>i===45?'https://vicsmusicstudio.coydove128.chatgpt.site/Vic-Mars.webp':i===46?'https://vicsmusicstudio.coydove128.chatgpt.site/t46.jpg':i>=39&&i<=44?'https://i.ytimg.com/vi/'+videos[i][0]+'/hqdefault.jpg':({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'t34.jpg',35:'https://i.ytimg.com/vi/00HySMiHG8o/hqdefault.jpg',38:'https://i.ytimg.com/vi/TEz72HRIOkw/hqdefault.jpg'})[i]||'t'+i+'.jpg';
+const art=i=>i>=51&&i<=53?'https://vicsmusicstudio.coydove128.chatgpt.site/t'+i+'.jpg':i===45?'https://vicsmusicstudio.coydove128.chatgpt.site/Vic-Mars.webp':i===46?'https://vicsmusicstudio.coydove128.chatgpt.site/t46.jpg':i>=39&&i<=44?'https://i.ytimg.com/vi/'+videos[i][0]+'/hqdefault.jpg':({1:'fine.webp',5:'gwaenhi.webp',31:'cover.webp',23:'before.webp',28:'growing.webp',34:'t34.jpg',35:'https://i.ytimg.com/vi/00HySMiHG8o/hqdefault.jpg',38:'https://i.ytimg.com/vi/TEz72HRIOkw/hqdefault.jpg'})[i]||'t'+i+'.jpg';
 const dates={45:'2027-01-01',39:'2026-12-30',40:'2026-12-30',41:'2026-12-30',42:'2026-12-30',43:'2026-12-30',4:'2026-12-29',36:'2026-12-28',1:'2026-12-27',5:'2026-12-27',31:'2026-12-22',14:'2026-12-24',15:'2026-12-24',16:'2026-12-24',17:'2026-12-24',23:'2026-12-29',18:'2027-01-01',28:'2027-01-05',22:'2027-01-12',29:'2027-01-19',27:'2027-01-26',30:'2027-02-02',21:'2027-02-09',33:'2027-02-16',34:'2027-02-23',32:'2027-03-02',35:'2027-03-09'};
 const shorts={1:[0],5:[2],4:[3],14:[6,13],31:[8,9,24,25,26],32:[11],18:[12],33:[19,20]};
 const voice={1:1,14:7,31:10};
@@ -128,6 +128,18 @@ if(!document.querySelector(".mars-single[data-global]")){
     {i:47,lang:'en',label:'EN',name:'You Can Have Mars',time:'2:58',mv:published.enMV,clip:published.enShort,caption:'A Text From Mars Takes 20 Minutes. Why Is My Commute an Hour? 🚀 #Shorts',reel:'https://www.instagram.com/reel/DhoujCAM5XD/',teaser:'A text from Mars gets here in twenty minutes. Why does my commute take an hour?'},
     {i:49,lang:'zh',label:'中文',name:'你去火星，我回房间',time:'2:57',mv:published.zhMV,clip:published.zhShort,caption:'火星发消息只要20分钟，我上班怎么要一小时？🚀 #Shorts',reel:'https://www.instagram.com/reel/Dhouz_uNh0X/',teaser:'火星发来的消息二十分钟就到，我上班怎么要一个小时？'}
   ];
+
+  const clockIn = [
+    {i:51,lang:'ko',label:'KR',name:'내일은 네가 출근해',mv:'JaZWSjHabg8',time:'3:15',teaser:'코스트코 계산대에서 잠깐 멈췄어요. “방금 무슨 일이 일어난 거지?” 그러고는 빡쳐서 가사를 썼습니다 ㅋㅋㅋ'},
+    {i:52,lang:'zh',label:'中文',name:'明天换你去上班',mv:'IHSKRXmGM5Q',time:'3:04',teaser:'在 Costco 结账时，我盯着总金额愣了几秒。“刚才发生了什么？” 气得我回家就写了这首歌，哈哈哈！'},
+    {i:53,lang:'en',label:'EN',name:'Tomorrow, You Clock In',mv:'DTXbwqLy4qs',time:'3:13',teaser:'I froze at the Costco checkout. “Wait… what just happened?” Then I got so pissed off I wrote this song 😂'}
+  ];
+  for(const {i,name,mv,time,lang} of clockIn){
+    videos[i]=[mv,time,name];names[i]=name;
+    const ids=lang==='zh'?chinese:lang==='en'?english:null;
+    if(ids&&!ids.includes(i))ids.push(i);
+  }
+  if(!groups.some(g=>g.includes(51)))groups.unshift([51,52,53]);
   const family = groups.find(g=>g.includes(45));
   for(const item of editions.slice(1)){
     const {i,mv,clip,name,time,caption,lang}=item;
@@ -156,13 +168,12 @@ if(!document.querySelector(".mars-single[data-global]")){
   banner.setAttribute('aria-labelledby','mars-title');
   banner.innerHTML='<a href="Vic-Mars-Cover.jpg" target="_blank" rel="noopener"><img width="130" height="130" src="Vic-Mars.webp" alt=""></a><div><small></small><h2 id="mars-title"></h2><p></p><div class="mars-watch"></div></div>';
   function localize(){
-    const item=editions.find(e=>document.documentElement.lang.startsWith(e.lang))||editions[0];
+    const item=clockIn.find(e=>document.documentElement.lang.startsWith(e.lang))||clockIn[0];
     banner.querySelector('small').textContent='VIC　/　'+item.label;
     banner.querySelector('h2').textContent=item.name;
     banner.querySelector('img').alt=item.name+' · Vic';
-    const sleeve = item.lang==='ko'?'Vic-Mars':'Vic-Mars-'+(item.lang==='zh'?'ZH':'EN');
-    banner.querySelector('img').src=sleeve+'.webp';
-    banner.querySelector('a').href=sleeve+(item.lang==='ko'?'-Cover':'')+'.jpg';
+    banner.querySelector('img').src=art(item.i);
+    banner.querySelector('a').href='https://www.youtube.com/watch?v='+item.mv;
     const txt=banner.querySelector('p');
     txt.lang=item.lang;txt.textContent=item.teaser;
     const watch=banner.querySelector('.mars-watch');
@@ -261,7 +272,7 @@ function render(){
    html+='</div></section>';
    continue;
   }
-  const artIndex=mode===3?imageIndex:g[0];
+  const artIndex=mode===3||g.includes(51)?imageIndex:g[0];
   html+='<article class="song family" data-group="'+g[0]+'" aria-label="'+names[lead]+'"><button class="recordArt" data-song="'+imageIndex+'" aria-label="'+c[3]+' · '+names[lead]+'">'+picture(art(artIndex))+'</button><div class="recordings">';
   let linksByLanguage='';
   for(const i of ids){
@@ -292,6 +303,7 @@ detail.querySelector('[data-play]').onclick=()=>{modal.close();playHere(i)};if(!
 const g=inOrder(group(i).filter(x=>videos[x]||links[x])),v=videos[i],s=links[i];
 let html=picture(art(i))+'<h2>'+names[i]+'</h2><div class="meta">Vic · '+language(i)+(links[i]&&dates[i]&&links[i].some(Boolean)&&new Date(dates[i]+'T00:00:00')<=new Date()?' · '+date(i):'')+'</div>';
 if(g.length>1)html+='<div class="versions">'+g.map(x=>'<button aria-pressed="'+(x===i)+'" data-v="'+x+'">'+nativeName[language(x)]+'</button>').join('')+'</div>';
+if(g.includes(51))html+='<p>'+({ko:'돈이 돈을 번다는데, 내 돈은 왜 나만 일 시키는 거야?',en:'If money makes money, why am I the only one going to work?',zh:'都说钱能生钱，怎么就我一个人在上班？'})[lang]+'</p>';
 if(g.includes(5)||g.includes(4))html+='<p>'+t[g.includes(4)?15:14]+'</p>';
 if(voice[i]===i)html+='<p>'+({ko:'제 목소리로 만든 수노 커버예요.',en:'Made with my own voice in Suno.',zh:'用我自己的声音在 Suno 制作的翻唱。'})[lang]+'</p>';if(v)html+=player(i)+anchor(yt(i),t[21],v[1]);
 if(voice[i] && voice[i]!==i)html+='<h3>'+t[8]+'</h3>'+player(voice[i])+anchor(yt(voice[i]),t[8],videos[voice[i]][1]);
